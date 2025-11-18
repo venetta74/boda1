@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بودا العبيط</title>
+<style>
+    body {
+    margin: 0;
+    padding: 20px;
+    font-family: sans-serif;
+    text-align: center;
+    color: #fff;
+    position: relative;
+    min-height: 100vh; /* يضمن تغطية كامل ارتفاع الشاشة */
+    overflow-x: hidden;
+
+    /* الخلفية المتحركة */
+    background: linear-gradient(-45deg, #ff6ec4, #7873f5, #42e695, #f9f871);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+    }
+
+    #logo {
+        width: 120px;
+        margin-top: 10px;
+    }
+
+    .cards {
+        margin-top: 20px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .card {
+        background: #222;
+        padding: 10px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        transition: 0.2s;
+        border: 2px solid transparent;
+        height: 65px;
+    }
+
+    .card:hover {
+        transform: scale(1.03);
+        border-color: #0f0;
+    }
+
+    .card img {
+        width: 80px;
+    }
+.small-cards {
+    display: flex;              /* يجعل المربعات جنب بعض */
+    justify-content: center;    /* توسيطهم في الصفحة */
+    gap: 10px;                  /* مسافة بين كل مربع */
+    margin-top: 15px;           /* مسافة عن المستطيلات الكبيرة */
+}
+
+.small-card {
+    width: 60px;
+    height: 60px;
+    background: #222;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #00ff99;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.small-card:hover {
+    transform: scale(1.1);
+    background: #333;
+}
+
+    .selected {
+        border-color: #0f0 !important;
+        background: #1a1a1a;
+    }
+
+    input {
+        width: 90%;
+        padding: 12px;
+        margin-top: 20px;
+        border-radius: 10px;
+        border: none;
+        font-size: 18px;
+        outline: none;
+    }
+
+    button {
+        width: 95%;
+        margin-top: 15px;
+        padding: 12px;
+        border: none;
+        border-radius: 12px;
+        background: #0a0;
+        opacity: 0.4;
+        color: #fff;
+        font-size: 20px;
+    }
+
+    button.enabled {
+        opacity: 1;
+    }
+
+    #loading {
+        margin-top: 40px;
+        display: none;
+        font-size: 22px;
+    }
+
+    #counterBox {
+        margin-top: 35px;
+        display: none;
+    }
+
+    #counterTitle {
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+
+    #counter {
+        font-size: 50px;
+        color: #0f0;
+        font-weight: bold;
+    }
+
+    #successBox {
+        margin-top: 20px;
+        display: none;
+        background: #0b0;
+        padding: 12px;
+        border-radius: 10px;
+        font-size: 20px;
+        animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.4; }
+    }
+</style>
+</head>
+<body>
+
+<img id="logo" src="pngaaa.com-3679056.png" alt="Logo" style="width:300px; height:auto;">
+<p style="font-size:22px; color:#00ff99; font-weight:bold;">
+    Free Uc Pubg Mobile
+</p>
+<p>games2kings</p>
+
+<div class="cards">
+    <div class="card" onclick="selectCard(this, 325)">
+        <span>UC325</span>
+        <img src="pngaaa.com-8647762.png">
+    </div>
+
+    <div class="card" onclick="selectCard(this, 660)">
+        <span>UC660</span>
+        <img src="Online Store _ BGMI UC.png">
+    </div>
+
+    <div class="card" onclick="selectCard(this, 1800)">
+        <span>UC1800</span>
+        <img src="Bgmi _ Pubg Uc Logo Png (1).png">
+    </div>
+</div>
+<div class="small-cards">
+    <div class="small-card" onclick="selectSmallCard(this, 'icon1.png')">
+        <img src="icon1.png" alt="icon1.png">
+    </div>
+    <div class="small-card" onclick="selectSmallCard(this, 'logo2')">
+        <img src="icon2.png" alt="Logo2">
+    </div>
+    <div class="small-card" onclick="selectSmallCard(this, 'logo3')">
+        <img src="icon3.png" alt="Logo3">
+    </div>
+</div>
+
+<input id="username" type="text" placeholder="اكتب(ID) هنا" oninput="checkReady()">
+<button id="continueBtn" onclick="startProcess()">استمر</button>
+
+<div id="loading">جارِ التحميل...</div>
+<canvas id="confettiCanvas" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none;"></canvas>
+
+<div id="counterBox">
+    <div id="counterTitle">تمت إضافة UC إلى حسابك✔</div>
+    <div id="counter">0</div>
+</div>
+
+<div id="successBox">Successful ✔</div>
+
+<script>
+let selectedValue = null;
+
+function selectCard(card, value) {
+    document.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    selectedValue = value;
+    checkReady();
+}
+
+function checkReady() {
+    const user = document.getElementById('username').value.trim();
+    const btn = document.getElementById('continueBtn');
+
+    if (user && selectedValue) {
+        btn.classList.add('enabled');
+    } else {
+        btn.classList.remove('enabled');
+    }
+}
+
+function startProcess() {
+    const btn = document.getElementById('continueBtn');
+    if (!btn.classList.contains('enabled')) return;
+
+    document.querySelector('.cards').style.display = 'none';
+    document.getElementById('username').style.display = 'none';
+    btn.style.display = 'none';
+
+    document.getElementById('loading').style.display = 'block';
+
+    setTimeout(() => {
+        document.getElementById('loading').style.display = 'none';
+        startCounter(selectedValue);
+    }, 2000);
+}
+
+function startCounter(maxValue) {
+    maxValue = Number(maxValue);   // تحويل الرقم للتأكد 100%
+    document.getElementById('counterBox').style.display = 'block';
+
+    // يظهر من أول العداد
+    document.getElementById('successBox').style.display = 'block';
+
+    let current = 0;
+    const counter = document.getElementById('counter');
+
+    const interval = setInterval(() => {
+        counter.textContent = current;
+        current++;
+
+        if (current > maxValue) {  
+            clearInterval(interval);
+        }
+
+    }, 30);
+}
+function launchConfetti() {
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const confetti = [];
+
+    for (let i = 0; i < 100; i++) {
+        confetti.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height - canvas.height,
+            r: Math.random() * 6 + 4,
+            d: Math.random() * 100,
+            color: `hsl(${Math.random() * 360}, 100%, 50%)`,
+            tilt: Math.random() * 10 - 10,
+            tiltAngleIncrement: Math.random() * 0.07 + 0.05
+        });
+    }
+
+    function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        confetti.forEach(c => {
+            ctx.beginPath();
+            ctx.lineWidth = c.r;
+            ctx.strokeStyle = c.color;
+            ctx.moveTo(c.x + c.tilt + c.r / 2, c.y);
+            ctx.lineTo(c.x + c.tilt, c.y + c.tilt + c.r / 2);
+            ctx.stroke();
+
+            c.tilt += c.tiltAngleIncrement;
+            c.y += (Math.cos(c.d) + 3 + c.r/2) / 2;
+
+            if (c.y > canvas.height) {
+                c.x = Math.random() * canvas.width;
+                c.y = -10;
+                c.tilt = Math.random() * 10 - 10;
+            }
+        });
+
+        requestAnimationFrame(draw);
+    }
+
+    draw();
+
+    // يوقف الكونفيتي بعد 5 ثواني
+    setTimeout(() => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }, 5000);
+}
+
+</script>
+
+</body>
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>صفحة الفيديو خلفية</title>
+    <style>
+
+        body {
+            margin:0;
+            padding:20px;
+            font-family:sans-serif;
+            text-align:center;
+            color:#fff;
+            position:relative;
+            min-height:100vh;
+            overflow-x:hidden;
+            background: none; /* إزالة أي خلفية قديمة */
+        }
+    </style>
+</head>
+<style>
+.small-card {
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.2s, border 0.2s;
+}
+
+.small-card.selected {
+    border: 2px solid #0f0;
+    transform: scale(1.1);
+}
+
+.small-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+</style>
+
+<body>
+
+<!-- هنا تضيف الفيديو -->
+<video autoplay muted loop id="bgVideo" style="
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+">
+    <source src="videoplayback(45).mp4" type="video/mp4">
+    المتصفح لا يدعم عرض الفيديو
+</video>
+
+
+
+
+</body>
+</html>
+
+
